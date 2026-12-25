@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎄FELIZ NATAL!!!!!!!🎄</title>
+  <style>
+    :root { --vermelho: #ff0015; --verde: #00d52a; --amarelo: #fff500; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--amarelo);
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      text-align: center;
+      background: repeating-linear-gradient(135deg, #ef0019 0 28px, #078b28 28px 56px, #fff300 56px 61px);
+    }
+    .background-gif {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      border: 0;
+      pointer-events: none;
+    }
+    .page { position: relative; z-index: 1; min-height: 100vh; padding: 20px 14px 42px; background: #00000057; }
+    h1 {
+      display: inline-block;
+      margin: 12px auto 4px;
+      padding: 10px 18px;
+      color: #ff00e6;
+      background: #00fff2;
+      border: 7px ridge yellow;
+      font-size: clamp(2rem, 8vw, 5.6rem);
+      line-height: 1;
+      text-shadow: 4px 4px red, -3px -2px lime;
+      transform: rotate(-2deg);
+      animation: pisca .75s steps(2, end) infinite;
+    }
+    .sub { color: white; font-weight: 900; font-size: clamp(1rem, 3vw, 1.7rem); text-shadow: 3px 3px #000; }
+    .marquee {
+      margin: 18px auto;
+      max-width: 950px;
+      border: 5px dashed #00f6ff;
+      background: #ff00c8;
+      color: yellow;
+      font-size: clamp(1.1rem, 4vw, 2rem);
+      font-weight: bold;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+    }
+    .marquee span { display: inline-block; animation: rolar 12s linear infinite; }
+    .scene {
+      width: min(94vw, 690px);
+      min-height: 325px;
+      margin: 20px auto 0;
+      padding: 22px 16px 28px;
+      background: url('assets/GATINHOS.png') center / cover no-repeat;
+      border: 42px solid transparent;
+      border-image: url('assets/QUADRO.png') 58 55 58 55 fill / 42px / 0 stretch;
+      position: relative;
+      background-clip: padding-box;
+      box-shadow: none;
+      color: #170025;
+    }
+    .instruction { margin: 0 0 8px; font-size: clamp(1.1rem, 4vw, 1.7rem); font-weight: 900; text-shadow: 1px 1px white; }
+    .gift-button {
+      position: relative;
+      display: block;
+      width: 220px;
+      height: 220px;
+      margin: 8px auto 12px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      filter: drop-shadow(8px 8px 0 #631253);
+      transition: transform .15s;
+    }
+    .gift-button:hover { transform: rotate(5deg) scale(1.07); }
+    .gift-button:focus-visible { outline: 5px dashed #00f6ff; outline-offset: 5px; }
+    .box { position: absolute; left: 25px; bottom: 14px; width: 170px; height: 132px; background: #e60013; border: 5px solid #7c0014; border-radius: 4px 4px 16px 16px; }
+    .box::before { content: ""; position: absolute; left: 57px; top: -5px; width: 42px; height: 132px; background: #fff000; border-left: 4px solid #b5a500; border-right: 4px solid #b5a500; }
+    .lid { position: absolute; z-index: 2; left: 15px; top: 47px; width: 190px; height: 45px; background: #ff3152; border: 5px solid #7c0014; border-radius: 8px; transition: transform .55s ease; }
+    .lid::after { content: ""; position: absolute; left: 68px; top: -5px; width: 42px; height: 45px; background: #fff000; border-left: 4px solid #b5a500; border-right: 4px solid #b5a500; }
+    .bow { position: absolute; z-index: 3; left: 75px; top: 3px; font-size: 65px; line-height: 1; transform: rotate(-8deg); }
+    .gift-button.open .lid { transform: translate(-8px, -70px) rotate(-18deg); }
+    .gift-button.open .bow { animation: pop .5s ease; }
+    .gift-button.open { animation: shake .35s ease 2; }
+    .reveal { display: none; margin: 10px auto 0; padding: 14px; max-width: 480px; background: url('assets/JOIA.jpg') center / cover no-repeat; border: 6px dotted #ff00d9; transform: rotate(1deg); }
+    .reveal.visible { display: block; animation: pop .5s ease-out; }
+    .reveal h2 { margin: 0 0 8px; color: #f00029; font-size: clamp(1.7rem, 6vw, 2.7rem); text-shadow: 2px 2px #00f; }
+    .wallet-frame { min-height: 160px; display: grid; place-items: center; overflow: hidden; border: 5px outset #7623ff; background: transparent; }
+    .wallet-frame img { display: block; max-width: 100%; max-height: 340px; object-fit: contain; }
+    .footer { margin: 34px auto 0; color: #fff; font-size: clamp(1.2rem, 4vw, 2rem); text-shadow: 3px 3px #000; transform: rotate(2deg); }
+    .snow { position: fixed; z-index: 5; top: -30px; color: white; text-shadow: 2px 2px #00b6ff; pointer-events: none; animation: cair linear infinite; }
+    @keyframes pisca { 50% { filter: hue-rotate(180deg); } }
+    @keyframes rolar { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+    @keyframes pop { 0% { transform: scale(.3) rotate(12deg); } 80% { transform: scale(1.1) rotate(-3deg); } 100% { transform: scale(1) rotate(1deg); } }
+    @keyframes shake { 25% { transform: rotate(9deg); } 75% { transform: rotate(-9deg); } }
+    @keyframes cair { to { transform: translateY(110vh) rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <img class="background-gif" src="assets/FELIZNATAL.gif" alt="" aria-hidden="true">
+  <main class="page">
+    <h1>FELIZ NATAL!!!</h1>
+    <p class="sub">✦ edição especial: um FELIZ natal do VITOR ✦</p>
+    <div class="marquee"><span>🎄 HO HO HO &nbsp; ✨ BOAS FESTAS &nbsp; 💸 CADÊ O 13º? &nbsp; 🎅 HO HO HO &nbsp; ✨ BOAS FESTAS &nbsp; 💸</span></div>
+
+    <section class="scene" aria-label="Presente de Natal">
+      <p class="instruction" id="instruction">CLIQUE NO PRESENTE!!! É MUITO IMPORTANTE!!!</p>
+      <button class="gift-button" id="gift" type="button" aria-label="Abrir o presente" aria-expanded="false">
+        <span class="bow" aria-hidden="true">🎀</span><span class="lid" aria-hidden="true"></span><span class="box" aria-hidden="true"></span>
+      </button>
+      <section class="reveal" id="reveal" aria-live="polite">
+        <h2>PARABÉNS!!!</h2>
+        <div class="wallet-frame">
+          <img src="assets/CLT.png" alt="Carteira de Trabalho e Previdência Social">
+        </div>
+        <p style="font-size:1.25rem;font-weight:bold;margin:12px 0 0">Seu presente é uma carteira cheia de... esperança 🎁</p>
+      </section>
+    </section>
+    <p class="footer">Que seu Natal tenha paz, amor e um BOLÃO!!</p>
+  </main>
+  <script>
+    const gift = document.getElementById('gift');
+    const reveal = document.getElementById('reveal');
+    const instruction = document.getElementById('instruction');
+    gift.addEventListener('click', () => {
+      const opened = gift.classList.toggle('open');
+      reveal.classList.toggle('visible', opened);
+      gift.setAttribute('aria-expanded', String(opened));
+      gift.setAttribute('aria-label', opened ? 'Fechar o presente' : 'Abrir o presente');
+      instruction.textContent = opened ? 'OLHA SÓ O PRESENTÃO!!!' : 'CLIQUE NO PRESENTE!!! É MUITO IMPORTANTE!!!';
+    });
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snow';
+      flake.textContent = ['❄', '✦', '❅'][i % 3];
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.fontSize = `${12 + Math.random() * 24}px`;
+      flake.style.animationDuration = `${5 + Math.random() * 9}s`;
+      flake.style.animationDelay = `${Math.random() * -12}s`;
+      document.body.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
